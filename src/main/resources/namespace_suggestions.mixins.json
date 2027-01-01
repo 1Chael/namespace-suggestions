@@ -1,0 +1,7 @@
+{
+  "required": true,
+  "package": "dev.namespacesuggestions.mixin",
+  "compatibilityLevel": "JAVA_25",
+  "mixins": ["SharedSuggestionProviderMixin"],
+  "injectors": { "defaultRequire": 1 }
+}

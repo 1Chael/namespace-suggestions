@@ -1,0 +1,7 @@
+{
+  "required": true,
+  "package": "dev.namespacesuggestions.client.mixin",
+  "compatibilityLevel": "JAVA_25",
+  "client": ["CommandSuggestionsMixin", "ClientSuggestionProviderMixin", "ClientPacketListenerMixin"],
+  "injectors": { "defaultRequire": 1 }
+}

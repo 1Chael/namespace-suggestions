@@ -1,0 +1,40 @@
+plugins {
+    id 'net.fabricmc.fabric-loom' version '1.17.21'
+}
+version = '1.0.3'
+group = 'dev.namespacesuggestions'
+base { archivesName = 'namespace-suggestions' }
+repositories { mavenCentral(); maven { url = 'https://maven.fabricmc.net/' } }
+loom {
+    splitEnvironmentSourceSets()
+    mods {
+        namespace_suggestions {
+            sourceSet sourceSets.main
+            sourceSet sourceSets.client
+        }
+    }
+}
+dependencies {
+    minecraft "com.mojang:minecraft:${minecraft_version}"
+    implementation "net.fabricmc:fabric-loader:${loader_version}"
+    testImplementation "net.fabricmc:fabric-loader-junit:${loader_version}"
+    testImplementation 'org.junit.jupiter:junit-jupiter:5.14.4'
+    testRuntimeOnly 'org.junit.platform:junit-platform-launcher'
+}
+java { sourceCompatibility = JavaVersion.VERSION_25; targetCompatibility = JavaVersion.VERSION_25 }
+tasks.withType(JavaCompile).configureEach { options.release = 25; options.encoding = 'UTF-8' }
+test { useJUnitPlatform(); maxHeapSize = '384m' }
+jar { from('LICENSE') }
+
+// Isolated, local-only diagnostic server. Never uses an existing server directory.
+loom.runs {
+    server {
+        runDir 'run/isolated-server'
+        vmArg '-Xmx1024m'
+        programArg 'nogui'
+    }
+}
+
+// Exercise the actual client suggestion provider in the loader test environment.
+sourceSets.test.compileClasspath += sourceSets.client.compileClasspath + sourceSets.client.output
+sourceSets.test.runtimeClasspath += sourceSets.client.runtimeClasspath + sourceSets.client.output
