@@ -5,3 +5,4 @@ run/
 .local/
 .idea/
 .vscode/
+.build-tools/
